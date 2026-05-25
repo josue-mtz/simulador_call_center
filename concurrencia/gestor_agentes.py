@@ -5,7 +5,7 @@ Utiliza un evento para señalizar a los agentes cuándo deben detenerse y espera
 Entonces usa ThreadPoolExecutor para gestionar un número fijo de agentes.
 '''
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, wait
 import threading
 
 class GestorAgentes:
@@ -30,11 +30,21 @@ class GestorAgentes:
     def detener(self, timeout=5):
         """Señala el fin y espera a que terminen los agentes."""
         self.evento_fin.set()
-        for future in as_completed(self.futures, timeout=timeout):
+        if not self.futures:
+            self.executor.shutdown(wait=False)
+            print("[Gestor] No hay agentes en ejecución")
+            return
+
+        done, not_done = wait(self.futures, timeout=timeout)
+        for future in done:
             try:
                 future.result()
             except Exception as e:
-                print(f"Error al detener agente: {e}")
+                print(f"Error en agente: {e}")
+
+        if not_done:
+            print(f"[Gestor] {len(not_done)} agente(s) no terminaron en {timeout}s")
+
         self.executor.shutdown(wait=False)
-        print("[Gestor] Todos los agentes han terminado")
+        print("[Gestor] Todos los agentes han sido señalados para terminar")
 

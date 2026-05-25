@@ -7,9 +7,9 @@ Como tal Orquesta todo, conecta los módulos y ejecuta la simulación.
 
 import time
 import threading
-from concurrent.cola_llamadas import ColaLlamadas
-from concurrent.estadisticas import Estadisticas
-from concurrent.gestor_agentes import GestorAgentes
+from concurrencia.cola_llamada import ColaLlamadas
+from concurrencia.estadisticas import Estadisticas
+from concurrencia.gestor_agentes import GestorAgentes
 from utils.generador_datos import GeneradorLlamadas
 
 def main():
@@ -40,7 +40,7 @@ def main():
     gestor.detener(timeout=3)
 
     #7. Mostrar estadísticas finales
-    print("\n=== ESTADÍSTICAS FINALES ===")
+    print("\nESTADÍSTICAS FINALES:")
     stats = estadisticas.reporte()
     print(f"Llamadas atendidas: {stats['atendidas']}")
     print(f"Duración total: {stats['duracion_total']:.2f} segundos")

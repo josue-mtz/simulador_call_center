@@ -28,10 +28,11 @@ class Estadisticas:
 
     def reporte(self):
         with self._lock:
+            duracion_promedio = self.total_duracion / self.total_llamadas if self.total_llamadas else 0
             return {
                 "atendidas": self.total_llamadas,
                 "duracion_total": self.total_duracion,
-                "duracion_promedio": self.promedio_duracion(),
+                "duracion_promedio": duracion_promedio,
                 "max_duracion": self.max_duracion
             }
         

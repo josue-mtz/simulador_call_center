@@ -10,7 +10,8 @@ import random
 class Llamada:
     def __init__(self, id_cliente, duracion_segundos=None):
         self.id_cliente = id_cliente
-        self.duracion = duracion_segundos if duracion_segundos else random.uniform(2, 8)
+        self.creacion = time.time()
+        self.duracion = duracion_segundos if duracion_segundos is not None else random.uniform(2, 8)
         self.inicio_atencion = None
         self.fin_atencion = None
 
@@ -22,9 +23,7 @@ class Llamada:
 
     def tiempo_respuesta(self):
         if self.inicio_atencion:
-            #Suponiendo que la llamada se crea justo al llegar a la cola
-            return self.inicio_atencion - self.creacion   # necesitas guardar creacion
+            # Suponiendo que la llamada se crea justo al llegar a la cola.
+            return self.inicio_atencion - self.creacion
         return None
-
-#Nota: Para medir tiempo de espera, guarda self.creacion = time.time() en __init__.
 
