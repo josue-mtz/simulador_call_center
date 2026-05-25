@@ -1,6 +1,7 @@
 '''
 En este modulo se define la clase GeneradorLlamadas, que es responsable de generar una lista de objetos Llamada.
 Cada llamada tiene un ID de cliente y una duración aleatoria. El método generar_llamadas permite crear una cantidad específica de llamadas, con un tiempo opcional entre llegadas para simular un entorno más realista.
+Como tal genera una lista de llamadas simulando llegada de clientes.
 '''
 
 import random
@@ -22,5 +23,4 @@ class GeneradorLlamadas:
             # Simula el tiempo entre llegadas (opcional para productor)
             # time.sleep(random.uniform(*tiempo_entre_llegadas))
         return llamadas
-    
     

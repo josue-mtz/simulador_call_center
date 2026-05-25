@@ -1,6 +1,7 @@
 '''
 En este módulo se define la clase ColaLlamadas, que implementa una cola de llamadas utilizando queue.
 Queue para manejar la concurrencia entre productores (clientes) y consumidores (agentes).
+Asi mismo envuelve queue.Queue para añadir control y evitar errores comunes.
 '''
 
 import queue

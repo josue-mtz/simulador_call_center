@@ -1,6 +1,7 @@
 '''
 Este módulo define la clase Estadisticas, que se encarga de mantener estadísticas compartidas sobre las llamadas atendidas por los agentes. 
 Utiliza un Lock para asegurar que las actualizaciones a las estadísticas sean seguras en un entorno concurrente.
+En resumen Mantiene contadores globales con protección Lock.
 '''
 
 import threading
@@ -33,5 +34,4 @@ class Estadisticas:
                 "duracion_promedio": self.promedio_duracion(),
                 "max_duracion": self.max_duracion
             }
-        
         

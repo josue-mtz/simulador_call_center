@@ -2,6 +2,7 @@
 En este módulo se define la clase GestorAgentes, que se encarga de gestionar el pool de agentes utilizando ThreadPoolExecutor.
 El gestor inicia los agentes, les asigna llamadas de la cola y se asegura de que terminen correctamente al finalizar la simulación.
 Utiliza un evento para señalizar a los agentes cuándo deben detenerse y espera a que terminen antes de cerrar el pool.
+Entonces usa ThreadPoolExecutor para gestionar un número fijo de agentes.
 '''
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -37,4 +38,3 @@ class GestorAgentes:
         self.executor.shutdown(wait=False)
         print("[Gestor] Todos los agentes han terminado")
 
-        

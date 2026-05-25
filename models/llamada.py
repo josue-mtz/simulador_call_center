@@ -1,6 +1,7 @@
 '''
 Este módulo define la clase Llamada, que representa una llamada entrante en un sistema de atención al cliente. 
 Cada llamada tiene un ID de cliente, una duración (en segundos) y métodos para simular la atención y calcular el tiempo de respuesta.
+Entonces define la clase Llamada que representa una llamada entrante.
 '''
 
 import time
@@ -26,3 +27,4 @@ class Llamada:
         return None
 
 #Nota: Para medir tiempo de espera, guarda self.creacion = time.time() en __init__.
+
