@@ -9,7 +9,7 @@ import threading
 class ColaLlamadas:
     def __init__(self):
         self._cola = queue.Queue()
-        self._lock = threading.Lock()   # Para operaciones auxiliares si quieres
+        self._lock = threading.Lock()   #Para operaciones auxiliares si quieres
         self._total_recibidas = 0
 
     def agregar(self, llamada):

@@ -33,3 +33,5 @@ class Estadisticas:
                 "duracion_promedio": self.promedio_duracion(),
                 "max_duracion": self.max_duracion
             }
+        
+        

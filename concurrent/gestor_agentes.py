@@ -36,3 +36,5 @@ class GestorAgentes:
                 print(f"Error al detener agente: {e}")
         self.executor.shutdown(wait=False)
         print("[Gestor] Todos los agentes han terminado")
+
+        
