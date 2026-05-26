@@ -1,4 +1,4 @@
-# Simulador de Call Center Concurrente
+# SimuCall Multi-Hub - Simulador de Call Center Concurrente
 
 Proyecto final de programación para simular la operación de un call center con múltiples agentes y cola de llamadas.
 
